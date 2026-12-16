@@ -103,7 +103,22 @@ function SandboxPage() {
     }
     instance.postMessage({ code, array, target: value })
   }
+function randomize() {
+  stopWorker()
+  setRunning(false)
+  setPlaying(false)
 
+  const numbers = Array.from(
+    { length: 8 },
+    () => Math.floor(Math.random() * 90) + 10
+  )
+
+  setInput(numbers.join(', '))
+  setSteps(waiting(numbers))
+  setIndex(0)
+  setOutput('')
+  setError('')
+}
   function reset() {
     stopWorker()
     setRunning(false)
@@ -145,6 +160,9 @@ function SandboxPage() {
         <label>Dãy số đầu vào
           <textarea className="data-input" value={input} onChange={e => setInput(e.target.value)} />
         </label>
+        <button onClick={randomize}>
+  Tạo dãy số ngẫu nhiên
+</button>
         {search && <label>Số cần tìm
           <input type="number" value={target} onChange={e => setTarget(e.target.value)} />
         </label>}
