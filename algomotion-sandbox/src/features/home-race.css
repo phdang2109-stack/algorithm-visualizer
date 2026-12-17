@@ -6,3 +6,11 @@
 .am-menu h2 {
   color: #142850 !important;
 }
+.am-shell label {
+  color: #142850 !important;
+  font-weight: 600;
+}
+.am-shell h2,
+.am-shell h3 {
+  color: #142850 !important;
+}
