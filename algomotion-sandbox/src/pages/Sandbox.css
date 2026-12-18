@@ -42,4 +42,4 @@ button:disabled { opacity: .45; cursor: default; }
 .result pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 .speed { max-width: 180px; }
 .error { color: #fca5a5; }
-@media (max-width: 800px) { .sandbox-layout { grid-template-columns: 1fr; } .panel { padding: 16px; } }
+@media (max-width: 800px) { .sandbox-layout { grid-template-columns: 1fr; } .panel { padding: 16px; }}
