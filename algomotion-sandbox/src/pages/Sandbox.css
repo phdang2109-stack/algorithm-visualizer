@@ -1,3 +1,4 @@
+
 .sandbox-page { min-height: 100vh; background: radial-gradient(ellipse at top, #1a0b2e, #020617 75%); color: #fff; padding-bottom: 48px; }
 .sandbox-header { padding: 18px 6%; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #ffffff1a; }
 .sandbox-logo { font-size: 25px; font-weight: 800; }
@@ -42,4 +43,376 @@ button:disabled { opacity: .45; cursor: default; }
 .result pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 .speed { max-width: 180px; }
 .error { color: #fca5a5; }
-@media (max-width: 800px) { .sandbox-layout { grid-template-columns: 1fr; } .panel { padding: 16px; }}
+/* =====================================
+   PHUONG - BLACK PINK PURPLE THEME
+===================================== */
+
+/* Nền trang */
+.sandbox-page {
+  background:
+    radial-gradient(ellipse at top left,
+      #350e36, transparent 50%),
+    radial-gradient(ellipse at bottom right,
+      #260d46, transparent 50%),
+    #09060f;
+  color: #ffffff;
+}
+
+/* Header */
+.sandbox-header {
+  background: #100919;
+  border-bottom: 1px solid #68316e;
+  box-shadow: 0 4px 20px #a855f71a;
+}
+
+.sandbox-logo span {
+  color: #ff4dab;
+  text-shadow: 0 0 15px #ff4dab80;
+}
+
+.sandbox-tag,
+.sandbox-eyebrow {
+  color: #ff75c3;
+}
+
+/* Tiêu đề gradient */
+.sandbox-intro h1 {
+  background: linear-gradient(
+    90deg,
+    #ff69b4,
+    #e879f9,
+    #a855f7
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.sandbox-intro > p:last-child,
+.sandbox-page .hint {
+  color: #d8b4fe;
+}
+
+/* Khung nội dung */
+.sandbox-page .panel {
+  background: rgba(25, 12, 38, 0.9);
+  border: 1px solid #583080;
+  border-radius: 20px;
+  box-shadow: 0 8px 30px #00000060;
+  transition: border-color 0.3s,
+              box-shadow 0.3s;
+}
+
+.sandbox-page .panel:hover {
+  border-color: #c05af5;
+  box-shadow: 0 0 22px #a855f730;
+}
+
+.sandbox-page h2,
+.sandbox-page h3 {
+  color: #f9a8d4;
+}
+
+.sandbox-page .pill {
+  background: #381438;
+  color: #ff8bce;
+  border: 1px solid #b83280;
+}
+
+/* Ô nhập dữ liệu */
+.sandbox-page label {
+  color: #e9d5ff;
+}
+
+.sandbox-page select,
+.sandbox-page input,
+.sandbox-page textarea {
+  background: #100919;
+  color: #ffffff;
+  border: 1px solid #593477;
+  box-sizing: border-box;
+  transition: 0.3s;
+}
+
+.sandbox-page select:focus,
+.sandbox-page input:focus,
+.sandbox-page textarea:focus {
+  outline: 2px solid #ff4dab;
+  outline-offset: 2px;
+  box-shadow: 0 0 12px #ff4dab40;
+}
+
+/* Khung viết code */
+.sandbox-page .code-editor {
+  background: #0c0712;
+  color: #f0abfc;
+  border: 1px solid #713c91;
+  caret-color: #ff4dab;
+}
+
+/* Các nút chức năng */
+.sandbox-page button {
+  background: #2c163f;
+  color: #ffffff;
+  border: 1px solid #76449b;
+  border-radius: 10px;
+  transition: 0.25s ease;
+}
+
+.sandbox-page button:hover:not(:disabled) {
+  background: #51236b;
+  border-color: #ff69b4;
+  transform: translateY(-3px);
+  box-shadow: 0 5px 16px #ff4dab40;
+}
+
+.sandbox-page button.primary {
+  background: linear-gradient(
+    135deg,
+    #db2777,
+    #9333ea
+  );
+  border: none;
+  font-weight: 700;
+  box-shadow: 0 4px 15px #db277740;
+}
+
+.sandbox-page button.primary:hover:not(:disabled) {
+  background: linear-gradient(
+    135deg,
+    #9333ea,
+    #db2777
+  );
+  box-shadow: 0 0 20px #ff4dab70;
+}
+
+.sandbox-page button:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+/* =====================================
+   VISUALIZER - KHUNG MÔ PHỎNG
+===================================== */
+
+.sandbox-page .chart {
+  background:
+    linear-gradient(
+      to bottom,
+      #ffffff06 1px,
+      transparent 1px
+    ),
+    #100819;
+  background-size: 100% 40px;
+  border: 1px solid #492363;
+  border-radius: 16px;
+  padding: 15px 10px;
+  gap: 8px;
+  box-shadow: inset 0 0 25px #00000060;
+}
+
+/* Giá trị trên các cột */
+.sandbox-page .bar-item span {
+  color: #f5d0fe;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* =====================================
+   BAR - CỘT BIỂU DIỄN DỮ LIỆU
+===================================== */
+
+/* Cột bình thường */
+.sandbox-page .bar {
+  background: linear-gradient(
+    180deg,
+    #d8b4fe,
+    #a855f7,
+    #6b21a8
+  );
+  border-radius: 8px 8px 3px 3px;
+  box-shadow: 0 0 12px #a855f740;
+  transition:
+    height 0.35s ease-in-out,
+    transform 0.25s ease,
+    box-shadow 0.3s ease,
+    opacity 0.3s ease;
+}
+
+/* Khi di chuột vào cột */
+.sandbox-page .bar:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 20px #e879f9;
+}
+
+/* Cột đang so sánh */
+.sandbox-page .bar.comparing {
+  background: linear-gradient(
+    180deg,
+    #ffb3dc,
+    #ff4dab,
+    #db2777
+  );
+  box-shadow: 0 0 18px #ff4dab;
+  animation: phuongCompare 0.6s ease-in-out infinite alternate;
+}
+
+/* Cột đang hoán đổi */
+.sandbox-page .bar.swapping {
+  background: linear-gradient(
+    180deg,
+    #fda4af,
+    #ff335f,
+    #be123c
+  );
+  box-shadow: 0 0 20px #ff335f;
+  animation: phuongSwap 0.35s ease-in-out;
+}
+
+/* Cột đã hoàn thành */
+.sandbox-page .bar.complete {
+  background: linear-gradient(
+    180deg,
+    #a7f3d0,
+    #34d399,
+    #059669
+  );
+  box-shadow: 0 0 15px #34d39980;
+  animation: phuongComplete 0.5s ease;
+}
+
+/* Cột nằm ngoài phạm vi tìm kiếm */
+.sandbox-page .bar.outside {
+  opacity: 0.2;
+  box-shadow: none;
+}
+
+/* =====================================
+   CSS ANIMATION - HIỆU ỨNG
+===================================== */
+
+/* Hiệu ứng so sánh */
+@keyframes phuongCompare {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-8px);
+  }
+}
+
+/* Hiệu ứng hoán đổi */
+@keyframes phuongSwap {
+  0% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px) scaleX(1.06);
+  }
+
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* Hiệu ứng hoàn thành */
+@keyframes phuongComplete {
+  0% {
+    transform: scale(0.95);
+  }
+
+  50% {
+    transform: scale(1.04);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* =====================================
+   CHÚ THÍCH MÀU SẮC
+===================================== */
+
+.sandbox-page .legend {
+  color: #e9d5ff;
+  justify-content: center;
+  gap: 16px;
+}
+
+.sandbox-page .legend i {
+  background: #a855f7;
+  box-shadow: 0 0 8px #a855f780;
+}
+
+.sandbox-page .legend i.compare {
+  background: #ff4dab;
+  box-shadow: 0 0 8px #ff4dab80;
+}
+
+.sandbox-page .legend i.swap {
+  background: #ff335f;
+  box-shadow: 0 0 8px #ff335f80;
+}
+
+.sandbox-page .legend i.complete {
+  background: #34d399;
+  box-shadow: 0 0 8px #34d39980;
+}
+
+/* Thanh tốc độ */
+.sandbox-page .speed {
+  accent-color: #ff4dab;
+  color: #f9a8d4;
+}
+
+.sandbox-page input[type="range"] {
+  accent-color: #ff4dab;
+  cursor: pointer;
+}
+
+/* Tiến trình */
+.sandbox-page .progress {
+  color: #d8b4fe;
+  font-weight: 600;
+}
+
+/* Thông báo và kết quả */
+.sandbox-page .message,
+.sandbox-page .result {
+  background: #2a123d;
+  border: 1px solid #63318a;
+  border-left: 4px solid #ff4dab;
+  color: #f5d0fe;
+  border-radius: 12px;
+}
+
+.sandbox-page .error {
+  color: #ff7896;
+}
+
+/* Thanh cuộn */
+.sandbox-page ::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.sandbox-page ::-webkit-scrollbar-track {
+  background: #100819;
+}
+
+.sandbox-page ::-webkit-scrollbar-thumb {
+  background: linear-gradient(#ff4dab, #9333ea);
+  border-radius: 10px;
+}
+
+/* Hỗ trợ người dùng muốn giảm chuyển động */
+@media (prefers-reduced-motion: reduce) {
+  .sandbox-page .bar,
+  .sandbox-page button,
+  .sandbox-page .panel {
+    animation: none !important;
+    transition: none !important;
+  }
+}

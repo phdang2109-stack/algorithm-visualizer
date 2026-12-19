@@ -5,7 +5,9 @@
 
 .am-menu h2 {
   color: #142850 !important;
+<<<<<<< HEAD
 }.am-shell {
+>>>>>>> 1648516 (Phuong - Hoan thanh giao dien HomeRace, Sandbox va CSS Animation)
   background:
     radial-gradient(ellipse at top left,
       #310d36, transparent 50%),
@@ -339,6 +341,10 @@
     transition: none;
   }
 }
+<<<<<<< HEAD
+=======
+/* Thanh điều chỉnh tốc độ màu hồng */
+>>>>>>> 1648516 (Phuong - Hoan thanh giao dien HomeRace, Sandbox va CSS Animation)
 .am-shell input[type="range"] {
   accent-color: #ff1493;
   cursor: pointer;
@@ -353,4 +359,8 @@
 /* Hiệu ứng phát sáng khi di chuột */
 .am-shell input[type="range"]:hover {
   filter: drop-shadow(0 0 6px #ff69b4);
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> 1648516 (Phuong - Hoan thanh giao dien HomeRace, Sandbox va CSS Animation)
