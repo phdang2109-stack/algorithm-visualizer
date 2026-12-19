@@ -1,25 +1,53 @@
-function solve(array, target, step) {
-  const a = [...array];
-  function sort(low, high) {
-    if (low >= high) return;
-    const pivot = a[high];
+import readline from "node:readline";
+
+function partition(arr, low, high) {
+    let pivot = arr[high];
     let i = low - 1;
+
     for (let j = low; j < high; j++) {
-      step(a, [j, high], 'comparing', 'So sánh với pivot ' + pivot, [low, high]);
-      if (a[j] <= pivot) {
-        i++;
-        if (i !== j) {
-          [a[i], a[j]] = [a[j], a[i]];
-          step(a, [i, j], 'swapping', 'Hoán đổi phần tử.', [low, high]);
+        if (arr[j] <= pivot) {
+            i++;
+
+            [arr[i], arr[j]] = [arr[j], arr[i]];
         }
-      }
     }
-    [a[i + 1], a[high]] = [a[high], a[i + 1]];
-    step(a, [i + 1], 'sorted', 'Pivot về đúng vị trí.', [low, high]);
-    sort(low, i);
-    sort(i + 2, high);
-  }
-  sort(0, a.length - 1);
-  step(a, [], 'done', 'Sắp xếp hoàn tất.');
-  return a;
+
+    [arr[i + 1], arr[high]] =
+        [arr[high], arr[i + 1]];
+
+    return i + 1;
 }
+
+export function quickSort(
+    arr,
+    low = 0,
+    high = arr.length - 1
+) {
+    if (low < high) {
+        let pi = partition(arr, low, high);
+
+        quickSort(arr, low, pi - 1);
+        quickSort(arr, pi + 1, high);
+    }
+
+    return arr;
+}
+
+export default quickSort;
+
+// Nhập dữ liệu từ bàn phím
+const rl = readline.createInterface({
+    input: process.stdin,
+    output: process.stdout
+});
+
+rl.question("Nhap mang (cac so cach nhau boi dau phay): ", (input) => {
+    const arr = input.split(",").map(Number);
+
+    const sortedArr = quickSort([...arr]);
+
+    console.log("Mang ban dau:", arr);
+    console.log("Mang sau khi sap xep:", sortedArr);
+
+    rl.close();
+});

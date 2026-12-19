@@ -1,17 +1,40 @@
-function solve(array, target, step) {
-  const a = [...array];
-  for (let i = 0; i < a.length - 1; i++) {
-    let min = i;
-    for (let j = i + 1; j < a.length; j++) {
-      step(a, [min, j], 'comparing', 'Tìm phần tử nhỏ nhất.');
-      if (a[j] < a[min]) min = j;
+
+import readline from "node:readline";
+
+export function selectionSort(arr) {
+    let n = arr.length;
+
+    for (let i = 0; i < n - 1; i++) {
+        let minIndex = i;
+
+        for (let j = i + 1; j < n; j++) {
+            if (arr[j] < arr[minIndex]) {
+                minIndex = j;
+            }
+        }
+
+        if (minIndex !== i) {
+            [arr[i], arr[minIndex]] =
+                [arr[minIndex], arr[i]];
+        }
     }
-    if (min !== i) {
-      [a[i], a[min]] = [a[min], a[i]];
-      step(a, [i, min], 'swapping', 'Hoán đổi phần tử.');
-    }
-    step(a, [], 'waiting', 'Đã xếp xong ' + (i + 1) + ' phần tử đầu.', null, i + 1);
-  }
-  step(a, [], 'done', 'Sắp xếp hoàn tất.');
-  return a;
+
+    return arr;
 }
+
+export default selectionSort;
+
+// Nhập dữ liệu từ bàn phím
+const rl = readline.createInterface({
+    input: process.stdin,
+    output: process.stdout
+});
+
+rl.question("Nhap mang (cac so cach nhau boi dau phay): ", (input) => {
+    const arr = input.split(",").map(Number);
+
+    console.log("Mang ban dau:", arr);
+    console.log("Mang sau sap xep:", selectionSort(arr));
+
+    rl.close();
+});
