@@ -5,4 +5,362 @@
 
 .am-menu h2 {
   color: #142850 !important;
+<<<<<<< HEAD
+}.am-shell {
+>>>>>>> 1648516 (Phuong - Hoan thanh giao dien HomeRace, Sandbox va CSS Animation)
+  background:
+    radial-gradient(ellipse at top left,
+      #310d36, transparent 50%),
+    radial-gradient(ellipse at bottom right,
+      #240b42, transparent 50%),
+    #09060f;
+  color: #ffffff;
 }
+
+/* Thanh điều hướng */
+.am-nav {
+  background: #100919;
+  border-bottom: 1px solid #58256e;
+  box-shadow: 0 4px 20px #a855f725;
+}
+
+/* Logo */
+.am-logo {
+  color: #ff69b4 !important;
+  text-shadow: 0 0 15px #ff4dab70;
+}
+
+/* Menu điều hướng */
+.am-links a {
+  color: #e9d5ff;
+  transition: 0.3s;
+}
+
+.am-links a:hover {
+  background: #391649;
+  color: #ff80ca;
+}
+
+.am-links a.active {
+  background: linear-gradient(
+    135deg, #be185d, #7e22ce
+  );
+  color: white;
+  box-shadow: 0 0 15px #db277740;
+}
+
+/* Nút chuyển ngôn ngữ */
+.am-shell button {
+  background: #251334;
+  color: #f5d0fe;
+  border: 1px solid #713c91;
+  transition: 0.3s;
+}
+
+.am-shell button:hover:not(:disabled) {
+  background: #51236b;
+  border-color: #ff69b4;
+  box-shadow: 0 0 15px #ff4dab50;
+  transform: translateY(-2px);
+}
+
+.am-shell button[aria-pressed=true] {
+  background: linear-gradient(
+    135deg, #db2777, #9333ea
+  );
+  color: white;
+  border-color: #e879f9;
+}
+
+/* =====================================
+   BANNER TRANG CHỦ
+===================================== */
+
+.am-hero {
+  background:
+    radial-gradient(circle at 85% 30%,
+      #70218b60, transparent 45%),
+    linear-gradient(
+      135deg,
+      #1a0a25,
+      #321044,
+      #190b2d
+    );
+  border: 1px solid #803b99;
+  border-radius: 25px;
+  box-shadow:
+    0 0 35px #a855f720,
+    0 15px 40px #00000060;
+}
+
+/* Tiêu đề chính */
+.am-hero h1 {
+  background: linear-gradient(
+    90deg,
+    #ff8bd1,
+    #f472b6,
+    #c084fc,
+    #a855f7
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 850;
+}
+
+/* Nội dung mô tả */
+.am-hero p {
+  color: #e9d5ff;
+}
+
+.am-eyebrow,
+.am-hero .am-eyebrow {
+  color: #ff85cb;
+  letter-spacing: 2px;
+}
+
+/* Nút chính */
+.am-shell .am-primary {
+  background: linear-gradient(
+    135deg,
+    #db2777,
+    #9333ea
+  );
+  border: 1px solid #ec4899;
+  color: white;
+  box-shadow: 0 4px 20px #db277745;
+  transition: 0.3s ease;
+}
+
+.am-shell .am-primary:hover {
+  background: linear-gradient(
+    135deg,
+    #9333ea,
+    #db2777
+  );
+  transform: translateY(-4px);
+  box-shadow: 0 0 25px #ff4dab80;
+}
+
+/* Nút phụ */
+.am-shell .am-secondary {
+  background: #29123e;
+  border: 1px solid #c084fc;
+  color: #f5d0fe;
+  transition: 0.3s;
+}
+
+.am-shell .am-secondary:hover {
+  background: #51236b;
+  border-color: #ff69b4;
+  transform: translateY(-4px);
+  box-shadow: 0 0 20px #c084fc50;
+}
+
+/* =====================================
+   CỘT MÔ PHỎNG TRÊN TRANG CHỦ
+===================================== */
+
+.am-art i {
+  background: linear-gradient(
+    180deg,
+    #ff9ed4,
+    #ec4899,
+    #9333ea
+  );
+  border-radius: 10px 10px 3px 3px;
+  box-shadow: 0 0 15px #ec489950;
+  animation: phuongFloat 2s ease-in-out infinite alternate;
+}
+
+.am-art i:nth-child(even) {
+  background: linear-gradient(
+    180deg,
+    #e9d5ff,
+    #c084fc,
+    #7e22ce
+  );
+  box-shadow: 0 0 15px #a855f760;
+  animation-delay: 0.4s;
+}
+
+.am-art i:nth-child(3n) {
+  animation-delay: 0.8s;
+}
+
+.am-art i:nth-child(4n) {
+  animation-delay: 1.2s;
+}
+
+/* Hiệu ứng chuyển động */
+@keyframes phuongFloat {
+  0% {
+    transform: translateY(0);
+  }
+
+  100% {
+    transform: translateY(-12px);
+  }
+}
+
+/* =====================================
+   DANH SÁCH 4 THUẬT TOÁN
+===================================== */
+
+.am-menu h2 {
+  color: #f9a8d4 !important;
+}
+
+.am-shell h2 {
+  color: #f9a8d4;
+}
+
+.am-shell h3 {
+  color: #f0abfc;
+}
+
+/* Khung từng thuật toán */
+.am-card {
+  background: linear-gradient(
+    145deg,
+    #21102f,
+    #160b22
+  );
+  border: 1px solid #583080;
+  border-radius: 18px;
+  color: #ffffff !important;
+  box-shadow: 0 8px 25px #00000035;
+  transition: all 0.3s ease;
+}
+
+/* Hiệu ứng khi di chuột */
+.am-menu .am-card:hover {
+  transform: translateY(-7px);
+  border-color: #ff69b4;
+  background: linear-gradient(
+    145deg,
+    #351444,
+    #231035
+  );
+  box-shadow:
+    0 0 25px #ec489940,
+    0 10px 30px #00000050;
+}
+
+.am-card p {
+  color: #e9d5ff;
+}
+
+.am-card-link {
+  color: #ff80ca;
+  font-weight: 700;
+}
+
+.am-card-link:hover {
+  color: #f0abfc;
+}
+
+.am-muted,
+.am-menu small {
+  color: #c4addb;
+}
+
+/* =====================================
+   RACE MODE
+===================================== */
+
+.am-shell input[type=number] {
+  background: #100919;
+  color: #ffffff;
+  border: 1px solid #713c91;
+}
+
+.am-shell input[type=number]:focus {
+  outline: 2px solid #ff69b4;
+  box-shadow: 0 0 12px #ff4dab50;
+}
+
+.am-controls label {
+  color: #e9d5ff;
+}
+
+/* Cột bình thường */
+.am-bar {
+  background: linear-gradient(
+    180deg,
+    #d8b4fe,
+    #a855f7,
+    #7e22ce
+  );
+  box-shadow: 0 0 10px #a855f740;
+  transition: height 0.2s ease;
+}
+
+/* Giá trị trên cột */
+.am-bar span {
+  color: #f5d0fe;
+}
+
+/* Cột đang thực hiện */
+.am-bar.am-active {
+  background: linear-gradient(
+    180deg,
+    #ffabd9,
+    #ff1493
+  );
+  box-shadow: 0 0 15px #ff149390;
+}
+
+/* Cột đã hoàn thành */
+.am-bar.am-found {
+  background: linear-gradient(
+    180deg,
+    #a7f3d0,
+    #10b981
+  );
+  box-shadow: 0 0 15px #10b98170;
+}
+
+/* Kết quả */
+.am-result {
+  color: #ff80ca;
+}
+
+.am-count {
+  color: #e9d5ff;
+}
+
+/* Giảm chuyển động khi cần */
+@media (prefers-reduced-motion: reduce) {
+  .am-art i {
+    animation: none;
+  }
+
+  .am-shell *,
+  .am-menu .am-card {
+    transition: none;
+  }
+}
+<<<<<<< HEAD
+=======
+/* Thanh điều chỉnh tốc độ màu hồng */
+>>>>>>> 1648516 (Phuong - Hoan thanh giao dien HomeRace, Sandbox va CSS Animation)
+.am-shell input[type="range"] {
+  accent-color: #ff1493;
+  cursor: pointer;
+}
+
+/* Chữ tốc độ */
+.am-controls label {
+  color: #ff80ca !important;
+  font-weight: 600;
+}
+
+/* Hiệu ứng phát sáng khi di chuột */
+.am-shell input[type="range"]:hover {
+  filter: drop-shadow(0 0 6px #ff69b4);
+<<<<<<< HEAD
+}
+=======
+}
+>>>>>>> 1648516 (Phuong - Hoan thanh giao dien HomeRace, Sandbox va CSS Animation)
