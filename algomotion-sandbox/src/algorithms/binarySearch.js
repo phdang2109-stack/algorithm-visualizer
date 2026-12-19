@@ -1,17 +1,39 @@
-function solve(array, target, step) {
-  const a = [...array].sort((x, y) => x - y);
-  let left = 0, right = a.length - 1;
-  step(a, [], 'waiting', 'Sắp xếp dãy trước khi tìm.', [left, right]);
-  while (left <= right) {
-    const mid = Math.floor((left + right) / 2);
-    step(a, [mid], 'comparing', 'Kiểm tra giữa: ' + mid, [left, right]);
-    if (a[mid] === target) {
-      step(a, [mid], 'found', 'Tìm thấy ở chỉ số ' + mid, [left, right]);
-      return mid;
+export function binarySearch(arr, target) {
+    let left = 0;
+    let right = arr.length - 1;
+
+    while (left <= right) {
+        let mid = Math.floor((left + right) / 2);
+
+        if (arr[mid] === target) {
+            return mid;
+        }
+
+        if (arr[mid] < target) {
+            left = mid + 1;
+        } else {
+            right = mid - 1;
+        }
     }
-    if (a[mid] < target) left = mid + 1;
-    else right = mid - 1;
-  }
-  step(a, [], 'missing', 'Không tìm thấy.');
-  return -1;
+
+    return -1;
+}
+
+export default binarySearch;
+
+// Kiểm thử thuật toán bằng Node.js
+if (typeof process !== "undefined" && process.argv[2]) {
+    const arr = process.argv[2].split(",").map(Number);
+    const target = Number(process.argv[3]);
+
+    const result = binarySearch(arr, target);
+
+    console.log("Mang:", arr);
+    console.log("Gia tri can tim:", target);
+
+    if (result !== -1) {
+        console.log("Tim thay tai vi tri:", result + 1);
+    } else {
+        console.log("Khong tim thay");
+    }
 }

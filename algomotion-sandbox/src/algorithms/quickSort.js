@@ -1,25 +1,38 @@
-function solve(array, target, step) {
-  const a = [...array];
-  function sort(low, high) {
-    if (low >= high) return;
-    const pivot = a[high];
+function partition(arr, low, high) {
+    let pivot = arr[high];
     let i = low - 1;
+
     for (let j = low; j < high; j++) {
-      step(a, [j, high], 'comparing', 'So sánh với pivot ' + pivot, [low, high]);
-      if (a[j] <= pivot) {
-        i++;
-        if (i !== j) {
-          [a[i], a[j]] = [a[j], a[i]];
-          step(a, [i, j], 'swapping', 'Hoán đổi phần tử.', [low, high]);
+        if (arr[j] <= pivot) {
+            i++;
+
+            [arr[i], arr[j]] = [arr[j], arr[i]];
         }
-      }
     }
-    [a[i + 1], a[high]] = [a[high], a[i + 1]];
-    step(a, [i + 1], 'sorted', 'Pivot về đúng vị trí.', [low, high]);
-    sort(low, i);
-    sort(i + 2, high);
-  }
-  sort(0, a.length - 1);
-  step(a, [], 'done', 'Sắp xếp hoàn tất.');
-  return a;
+
+    [arr[i + 1], arr[high]] =
+        [arr[high], arr[i + 1]];
+
+    return i + 1;
 }
+
+export function quickSort(
+    arr,
+    low = 0,
+    high = arr.length - 1
+) {
+    if (low < high) {
+        let pi = partition(arr, low, high);
+
+        quickSort(arr, low, pi - 1);
+        quickSort(arr, pi + 1, high);
+    }
+
+    return arr;
+}
+
+export default quickSort;
+const arr = process.argv[2].split(",").map(Number);
+
+console.log("Mảng ban đầu:", arr);
+console.log("Mảng sau sắp xếp:", quickSort(arr));
